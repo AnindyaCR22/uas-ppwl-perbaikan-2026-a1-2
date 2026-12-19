@@ -77,7 +77,14 @@
                     @else
                         <h5>Pesan Mobil Ini</h5>
                         @include('partials.errors')
-                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST">
+                        {{--
+                            PERBAIKAN SOAL 1:
+                            Form yang berisi <input type="file"> wajib memakai enctype="multipart/form-data".
+                            Tanpa atribut ini, browser hanya mengirim NAMA file sebagai teks biasa,
+                            sehingga $request->file('document') kosong dan validasi 'required' gagal
+                            dengan pesan "File KTP wajib diisi".
+                        --}}
+                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="mb-2">
                                 <label class="form-label">No. HP / WhatsApp</label>
