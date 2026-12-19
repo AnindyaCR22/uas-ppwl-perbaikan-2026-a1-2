@@ -19,7 +19,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
-Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -47,8 +46,10 @@ Route::middleware(['auth', 'isBuyer'])->prefix('saya')->name('buyer.')->group(fu
 
 // ===== 3. Sisi ADMIN =====
 Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dasboard');
-
+    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    // PERBAIKAN SOAL 2 (Bagian A):
+    // Nama route sebelumnya salah ketik ('dasboard'). Karena grup ini memakai name('admin.'),
+    // nama lengkapnya menjadi 'admin.dashboard', sesuai yang dipanggil di navbar dan DashboardController.
     Route::resource('brands', Admin\BrandController::class)->except('show');
 
     // Rute khusus diletakkan SEBELUM resource agar tidak tertangkap {car}
@@ -58,6 +59,15 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::delete('photos/{photo}', [Admin\CarController::class, 'destroyPhoto'])->name('photos.destroy');
     Route::resource('cars', Admin\CarController::class)->except('show');
 
+    // PERBAIKAN SOAL 2 (Bagian B):
+    // Route export sebelumnya ada di bagian publik tanpa middleware, sehingga siapa saja
+    // (guest maupun buyer) bisa mengunduh data seluruh pembeli.
+    // Dengan dipindahkan ke grup ini, ia dilindungi dua middleware:
+    //   - 'auth'    : guest diarahkan ke halaman Login
+    //   - 'isAdmin' : buyer diarahkan ke beranda dengan pesan "Halaman tersebut khusus admin."
+    // Nama lengkap route tetap 'admin.orders.export' (prefix 'admin.' + 'orders.export'),
+    // jadi tombol Export di view tidak perlu diubah.
+    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
