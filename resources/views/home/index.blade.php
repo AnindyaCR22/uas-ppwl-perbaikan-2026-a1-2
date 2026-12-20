@@ -26,8 +26,15 @@
                 <option @selected(request('transmisi') === $t)>{{ $t }}</option>
             @endforeach
         </select>
+        {{-- BONUS: dropdown bahan bakar, opsinya diambil dari konstanta Car::BAHAN_BAKAR agar tidak diketik ulang. --}}
+        <select name="bbm" class="form-select w-auto">
+            <option value="">Semua bahan bakar</option>
+            @foreach (\App\Models\Car::BAHAN_BAKAR as $f)
+                <option @selected(request('bbm') === $f)>{{ $f }}</option>
+            @endforeach
+        </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
-        @if (request()->hasAny(['q', 'merek', 'transmisi']))
+        @if (request()->hasAny(['q', 'merek', 'transmisi', 'bbm']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
     </form>

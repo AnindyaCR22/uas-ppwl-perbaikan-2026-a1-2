@@ -17,6 +17,9 @@ class HomeController extends Controller
             ->cari($request->q)
             ->when($request->merek, fn ($q, $slug) => $q->whereHas('brand', fn ($b) => $b->where('slug', $slug)))
             ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
+            // SOAL BONUS: filter bahan bakar. when() hanya menjalankan where() jika parameter ?bbm= terisi,
+            // sehingga otomatis bekerja bersama pencarian, filter lain, dan pagination (withQueryString).
+            ->when($request->bbm, fn ($q, $f) => $q->where('fuel', $f))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
             // PERBAIKAN SOAL 4:
