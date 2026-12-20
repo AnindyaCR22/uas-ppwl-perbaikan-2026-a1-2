@@ -19,7 +19,12 @@ class HomeController extends Controller
             ->when($request->transmisi, fn ($q, $t) => $q->where('transmission', $t))
             ->orderByRaw("CASE WHEN status = 'tersedia' THEN 0 ELSE 1 END")
             ->latest()
-            ->paginate(9);
+            // PERBAIKAN SOAL 4:
+            // paginate(6) = 6 mobil per halaman (2 baris x 3 kartu).
+            // withQueryString() membawa parameter pencarian/filter (?q=, ?merek=, ?transmisi=)
+            // ke link halaman berikutnya. Tanpa ini filter hilang saat pindah halaman.
+            ->paginate(6)
+            ->withQueryString();
 
         $brands = Brand::orderBy('name')->get();
 

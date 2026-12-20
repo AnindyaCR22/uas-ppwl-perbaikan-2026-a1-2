@@ -35,7 +35,8 @@
 
 <div class="row g-4">
     @forelse ($cars as $car)
-        <div class="col-sm-6 col-lg-3">
+        {{-- PERBAIKAN SOAL 4: grid Bootstrap berisi 12 kolom. col-lg-4 = 12/4 = 3 kartu per baris di layar laptop/desktop (sebelumnya col-lg-3 = 4 kartu). --}}
+        <div class="col-sm-6 col-lg-4">
             <div class="card h-100 shadow-sm border-0">
                 <a href="{{ route('cars.show', $car) }}">
                     <img src="{{ $car->photo_url }}" class="card-img-top" alt="{{ $car->nama_lengkap }}" loading="lazy">
@@ -61,5 +62,10 @@
             <div class="alert alert-info">Mobil yang Anda cari tidak ditemukan.</div>
         </div>
     @endforelse
+</div>
+
+{{-- PERBAIKAN SOAL 4: links() menampilkan tombol navigasi halaman (gaya Bootstrap 5, diatur di AppServiceProvider). Sebelumnya tidak dipanggil sehingga tidak ada tombol halaman. --}}
+<div class="d-flex justify-content-center mt-4">
+    {{ $cars->links() }}
 </div>
 @endsection
