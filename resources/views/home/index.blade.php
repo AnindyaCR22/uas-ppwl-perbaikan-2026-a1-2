@@ -26,7 +26,7 @@
                 <option @selected(request('transmisi') === $t)>{{ $t }}</option>
             @endforeach
         </select>
-        {{-- BONUS: dropdown bahan bakar, opsinya diambil dari konstanta Car::BAHAN_BAKAR agar tidak diketik ulang. --}}
+        {{-- SOAL BONUS: dropdown bahan bakar, opsinya diambil dari konstanta Car::BAHAN_BAKAR agar tidak diketik ulang. --}}
         <select name="bbm" class="form-select w-auto">
             <option value="">Semua bahan bakar</option>
             @foreach (\App\Models\Car::BAHAN_BAKAR as $f)
@@ -34,6 +34,7 @@
             @endforeach
         </select>
         <button class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
+        {{-- SOAL BONUS: ubah syarat tombol Reset supaya ikut muncul saat filter bahan bakar aktif. --}}
         @if (request()->hasAny(['q', 'merek', 'transmisi', 'bbm']))
             <a href="{{ route('home') }}" class="btn btn-outline-secondary">Reset</a>
         @endif
