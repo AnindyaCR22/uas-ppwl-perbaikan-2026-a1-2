@@ -27,7 +27,9 @@ class BrandController extends Controller
         $data = $request->validate(['name' => 'required|string|max:50|unique:brands,name']);
         Brand::create($data);
 
-        return redirect()->route('admin.brands.index');
+        // PERBAIKAN SOAL 5: with('success', ...) menyimpan pesan di session untuk 1x tampil.
+        // Pesan dibaca oleh partial 'partials.flash' (key 'success' = alert hijau).
+        return redirect()->route('admin.brands.index')->with('success', 'Merek berhasil ditambahkan.');
     }
 
     public function edit(Brand $brand)
@@ -42,7 +44,8 @@ class BrandController extends Controller
         ]);
         $brand->update($data);
 
-        return redirect()->route('admin.brands.index');
+        // PERBAIKAN SOAL 5: sama seperti store(), pesan untuk proses edit.
+        return redirect()->route('admin.brands.index')->with('success', 'Merek berhasil diperbarui.');
     }
 
     public function destroy(Brand $brand)
